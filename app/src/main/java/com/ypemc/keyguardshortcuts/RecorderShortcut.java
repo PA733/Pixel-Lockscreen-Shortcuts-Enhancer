@@ -44,7 +44,7 @@ final class RecorderShortcut {
     entry = host.new Entry(spec, () -> worker.post(this::toggle));
   }
 
-  private static boolean installed(Context context) {
+  static boolean installed(Context context) {
     try {
       PackageManager pm = context.getPackageManager();
       return pm.getActivityInfo(START, 0).enabled

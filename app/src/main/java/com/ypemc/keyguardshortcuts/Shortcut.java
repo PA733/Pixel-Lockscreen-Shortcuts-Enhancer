@@ -101,6 +101,15 @@ final class Shortcut {
     return new Intent(Intent.ACTION_VIEW, Uri.parse(start)).setPackage(ALIPAY);
   }
 
+  boolean available(Context c) {
+    if (recorder()) return RecorderShortcut.installed(c);
+    try {
+      return accessible(c, target(false)) && (!toggle() || accessible(c, target(true)));
+    } catch (RuntimeException e) {
+      return false;
+    }
+  }
+
   static boolean accessible(Context c, Intent intent) {
     PackageManager pm = c.getPackageManager();
     try {

@@ -2,13 +2,15 @@
     <!-- The picker lists exported activities, including apps with no launcher entry. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission"/>
     <application android:label="@string/app_name" android:description="@string/module_description"
-        android:theme="@android:style/Theme.DeviceDefault.DayNight" android:icon="@drawable/module_icon"
+        android:theme="@style/AppTheme" android:icon="@drawable/module_icon"
+        android:enableOnBackInvokedCallback="true"
         android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
             <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
         </activity>
         <activity android:name=".EditorActivity" android:exported="true" android:windowSoftInputMode="adjustResize"/>
         <activity android:name=".IconPickerActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
+        <activity android:name=".ActivityPickerActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateAlwaysHidden"/>
         <activity android:name=".LaunchActivity" android:exported="true" android:showWhenLocked="true"
             android:excludeFromRecents="true" android:taskAffinity="com.ypemc.keyguardshortcuts.launch"
             android:permission="android.permission.STATUS_BAR_SERVICE" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
