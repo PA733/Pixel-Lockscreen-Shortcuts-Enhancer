@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' version '9.2.1' }
+
+android {
+    namespace 'com.ypemc.keyguardshortcuts'
+    compileSdk 37
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    defaultConfig {
+        applicationId 'com.ypemc.keyguardshortcuts'
+        minSdk 37
+        targetSdk 37
+        versionCode 2
+        versionName '1.1'
+    }
+}
+
+dependencies { compileOnly 'io.github.libxposed:api:102.0.0' }
