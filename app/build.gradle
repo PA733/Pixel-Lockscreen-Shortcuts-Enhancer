@@ -1,3 +1,7 @@
+import com.android.build.api.artifact.ArtifactTransformationRequest
+import com.android.build.api.artifact.SingleArtifact
+import javax.inject.Inject
+
 plugins { id 'com.android.application' version '9.2.1' }
 
 android {
@@ -17,3 +21,41 @@ android {
 }
 
 dependencies { compileOnly 'io.github.libxposed:api:102.0.0' }
+
+// Sign the APK artifact itself so assembleRelease and other APK consumers share it.
+@UntrackedTask(because = 'Signing uses private keystores outside the build')
+abstract class SignHybridApks extends DefaultTask {
+    @InputDirectory abstract DirectoryProperty getInputDirectory()
+    @OutputDirectory abstract DirectoryProperty getOutputDirectory()
+    @Internal abstract Property<ArtifactTransformationRequest> getTransformation()
+    @Internal abstract ListProperty<String> getSigningCommand()
+    @Inject abstract ExecOperations getExecOperations()
+
+    @TaskAction void sign() {
+        transformation.get().submit(this) { artifact ->
+            def input = new File(artifact.outputFile)
+            def output = outputDirectory.file(input.name.replaceFirst(/-unsigned\.apk$/, '.apk')).get().asFile
+            execOperations.exec {
+                commandLine signingCommand.get() + [input.absolutePath, output.absolutePath]
+            }
+            return output
+        }
+    }
+}
+
+def script = rootProject.file('gradle/hybrid-signing.py').absolutePath
+def signingJdk = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(25) }
+def signerJar = androidComponents.sdkComponents.sdkDirectory.map { it.file('build-tools/37.0.0/lib/apksigner.jar') }
+def signingCommand = signingJdk.zip(signerJar) { launcher, jar ->
+    ['python3', script, launcher.metadata.installationPath.asFile.absolutePath, jar.asFile.absolutePath]
+}
+
+androidComponents.onVariants(androidComponents.selector().withBuildType('release')) { variant ->
+    def task = tasks.register("sign${variant.name.capitalize()}HybridApks", SignHybridApks) {
+        it.signingCommand.set(signingCommand)
+    }
+    def request = variant.artifacts.use(task)
+            .wiredWithDirectories({ it.inputDirectory }, { it.outputDirectory })
+            .toTransformMany(SingleArtifact.APK.INSTANCE)
+    task.configure { it.transformation.set(request) }
+}

@@ -15,3 +15,4 @@
 使用 Android SDK 37 和 JDK 17 或更高版本。运行 `./gradlew :app:assembleDebug`，APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。在 LSPosed 中启用模块并勾选 System UI，然后重启 SystemUI 或手机。之后增删和编辑快捷键可即时生效。
 
 已适配 Pixel 11 Pro XL 的 Android 17 构建 `CP4A.261105.040.D1`。SystemUI 私有模型和应用快捷入口可能随系统或应用更新而变化。旧录音模块的源码和 APK 在 [archive](archive/)。
+
