@@ -1,6 +1,6 @@
 # 锁屏快捷键
 
-`com.ypemc.keyguardshortcuts` 是适配 Pixel SystemUI 的 LSPosed API 102 模块。在模块应用中管理快捷键，再到「壁纸和样式 → 锁屏 → 快捷键」选择左侧或右侧。长按手势、触感反馈和解锁提示沿用系统快捷键。
+本模块为 Pixel SystemUI 的锁屏界面添加更多快捷键。
 
 ## 使用
 
@@ -10,9 +10,5 @@
 - **微信**提供我的二维码、扫一扫和付款码。**支付宝**提供扫一扫、收付款和乘车码。这些入口默认先解锁。点击模块中的内建项目可查看操作与状态说明。
 - 对于允许锁屏触发的自定义快捷键，目标 Activity 能否直接显示，由目标应用和系统锁屏策略决定。
 
-## 构建与安装
-
-使用 Android SDK 37 和 JDK 17 或更高版本。运行 `./gradlew :app:assembleDebug`，APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。在 LSPosed 中启用模块并勾选 System UI，然后重启 SystemUI 或手机。之后增删和编辑快捷键可即时生效。
-
-已适配 Pixel 11 Pro XL 的 Android 17 构建 `CP4A.261105.040.D1`。SystemUI 私有模型和应用快捷入口可能随系统或应用更新而变化。旧录音模块的源码和 APK 在 [archive](archive/)。
+已在 Pixel 11 Pro XL 的 Android 17 构建 `CP4A.261105.040.D1` 上测试通过。
 
